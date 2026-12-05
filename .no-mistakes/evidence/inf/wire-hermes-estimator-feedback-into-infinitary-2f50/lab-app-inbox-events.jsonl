@@ -1,0 +1,8 @@
+{"seq":1,"type":"event","id":"ev-331675d9a199","at":1796478618258,"text":"norule-case: add tax line","request_id":"lab-norule-1","source":"hermes-estimator"}
+{"seq":2,"type":"event","id":"ev-bfcd0cbf19c2","at":1796478631817,"text":"Estimator request from the PM\nExact words:\n\"make the total bigger\"   $HOME `id` \\n","request_id":"lab-multi-1","source":"hermes-estimator"}
+{"seq":3,"type":"event","id":"ev-f8aca445ce7b","at":1796478632115,"text":"- make the total bigger\n- add tax","request_id":"lab-dash-1","source":"hermes-estimator"}
+{"seq":4,"type":"event","id":"ev-f5913789a844","at":1796478632406,"text":"--request-id is not a flag here","request_id":"lab-dash-2"}
+{"seq":5,"type":"event","id":"ev-0384824f3773","at":1796478654600,"text":"deaf-case: bigger total","request_id":"lab-deaf-1","source":"hermes-estimator"}
+{"seq":6,"type":"event","id":"ev-ae17554794cb","at":1796478655247,"text":"deaf-2: seed","request_id":"lab-deaf-2"}
+{"seq":7,"type":"event","id":"ev-b5eecb9744cb","at":1796478658706,"text":"refused-case: make the total bigger","request_id":"lab-refused-1","source":"hermes-estimator"}
+{"seq":8,"type":"event","id":"ev-57ca41d5d5a0","at":1796478804924,"text":"closed-case from the PM\n\"bigger total\"","request_id":"lab-closed-1","source":"hermes-estimator"}

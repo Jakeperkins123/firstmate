@@ -1,0 +1,75 @@
+# rule PAUSED
+  cb07bde7,Infinitary Inbox events,paused,When an event arrives in Infinitary Inbox
+home notes: 1  wakes: 1  app events: 4
+## first send
+{"outcome": "local", "lane": "local", "reason": "the app recorded it, but no turned-on rule listens, so nothing wakes the first mate", "answer": "", "wake": "announced"}
+rc=0
+home notes: 2  wakes: 2  app events: 5
+## retry, still paused
+{"outcome": "duplicate", "lane": "local", "reason": "the app called it a duplicate, which fires no rule, and this home logged no earlier delivery", "answer": "", "wake": "announced"}
+rc=0
+home notes: 2  wakes: 2  app events: 5
+## duplicate whose home wake cannot be appended
+{"outcome": "local", "lane": "local", "reason": "the app recorded it, but no turned-on rule listens, so nothing wakes the first mate", "answer": "", "wake": "unannounced"}
+rc=0
+{"outcome": "local", "lane": "local", "reason": "the app called it a duplicate, which fires no rule, and this home logged no earlier delivery", "answer": "", "wake": "unannounced"}
+rc=0
+local: saved to the home inbox (wake unannounced); the app took it not: the app called it a duplicate, which fires no rule, and this home logged no earlier delivery
+rc=0
+## same id once the wake can be appended
+{"outcome": "duplicate", "lane": "local", "reason": "the app called it a duplicate, which fires no rule, and this home logged no earlier delivery", "answer": "", "wake": "announced"}
+rc=0
+home notes: 3  wakes: 3  app events: 6
+clicked Resume
+# rule RESUMED
+  cb07bde7,Infinitary Inbox events,enabled,When an event arrives in Infinitary Inbox
+## retry of the unheard id
+{"outcome": "duplicate", "lane": "local", "reason": "the app called it a duplicate, which fires no rule, and this home logged no earlier delivery", "answer": "", "wake": "announced"}
+rc=0
+home notes: 3  wakes: 3  app events: 6
+## id first saved while app refused, retried now
+{"outcome": "infinitary", "lane": "infinitary", "reason": "", "answer": "id ev-b5eecb9744cb recorded yes listening 1", "wake": ""}
+rc=0
+home notes: 3  wakes: 3  app events: 7
+## called from a task shell (app refuses)
+{"outcome": "local", "lane": "local", "reason": "error: infinitary-axi is for you, never for the crew, so it does not run in a task's shell", "answer": "", "wake": "announced"}
+rc=0
+home notes: 4  wakes: 4  app events: 7
+## malformed asks
+error: --request-id must be letters, digits and ._:- with no spaces or leading dot (fm-inbox.sh's rule for the fallback lane)
+help: run fm-infinitary-note.sh --help
+id=slack/C01/1 rc=2
+error: --request-id must be letters, digits and ._:- with no spaces or leading dot (fm-inbox.sh's rule for the fallback lane)
+help: run fm-infinitary-note.sh --help
+id=.x rc=2
+error: --request-id must be letters, digits and ._:- with no spaces or leading dot (fm-inbox.sh's rule for the fallback lane)
+help: run fm-infinitary-note.sh --help
+id=a b rc=2
+error: --source must be letters, digits and ._:@/+-, with no spaces (the app's rule)
+help: run fm-infinitary-note.sh --help
+rc=2
+error: a note needs words, as arguments or as - on stdin
+help: run fm-infinitary-note.sh --help
+rc=2
+home notes: 4  wakes: 4  app events: 7
+## home log
+2026-12-05T13:49:56Z source=hermes-estimator request_id=lab-refused-1 outcome=local detail=wake=announced app=error: infinitary-axi is off in Settings → Integrations.
+2026-12-05T13:50:18Z source=hermes-estimator request_id=lab-norule-1 outcome=infinitary detail=id ev-331675d9a199 recorded yes listening 1
+2026-12-05T13:50:18Z source=hermes-estimator request_id=lab-norule-1 outcome=infinitary detail=id ev-331675d9a199 recorded no listening 1
+2026-12-05T13:50:31Z source=hermes-estimator request_id=lab-multi-1 outcome=infinitary detail=id ev-bfcd0cbf19c2 recorded yes listening 1
+2026-12-05T13:50:32Z source=hermes-estimator request_id=lab-dash-1 outcome=infinitary detail=id ev-f8aca445ce7b recorded yes listening 1
+2026-12-05T13:50:32Z source=- request_id=lab-dash-2 outcome=infinitary detail=id ev-f5913789a844 recorded yes listening 1
+2026-12-05T13:50:54Z source=hermes-estimator request_id=lab-deaf-1 outcome=local detail=wake=announced app=the app recorded it, but no turned-on rule listens, so nothing wakes the first mate
+2026-12-05T13:50:54Z source=hermes-estimator request_id=lab-deaf-1 outcome=local detail=wake=announced app=the app called it a duplicate, which fires no rule, and this home logged no earlier delivery
+2026-12-05T13:50:55Z source=- request_id=lab-deaf-2 outcome=local detail=wake=unannounced app=the app recorded it, but no turned-on rule listens, so nothing wakes the first mate
+2026-12-05T13:50:55Z source=- request_id=lab-deaf-2 outcome=local detail=wake=unannounced app=the app called it a duplicate, which fires no rule, and this home logged no earlier delivery
+2026-12-05T13:50:55Z source=- request_id=lab-deaf-2 outcome=local detail=wake=unannounced app=the app called it a duplicate, which fires no rule, and this home logged no earlier delivery
+2026-12-05T13:50:56Z source=- request_id=lab-deaf-2 outcome=local detail=wake=announced app=the app called it a duplicate, which fires no rule, and this home logged no earlier delivery
+2026-12-05T13:50:58Z source=hermes-estimator request_id=lab-deaf-1 outcome=local detail=wake=announced app=the app called it a duplicate, which fires no rule, and this home logged no earlier delivery
+2026-12-05T13:50:58Z source=hermes-estimator request_id=lab-refused-1 outcome=infinitary detail=id ev-b5eecb9744cb recorded yes listening 1
+2026-12-05T13:50:58Z source=- request_id=lab-crew-1 outcome=local detail=wake=announced app=error: infinitary-axi is for you, never for the crew, so it does not run in a task's shell
+## home wake queue
+1796478596	1	check	inbox:1796478596-HqWnSX	check: captain inbox note 1796478596-HqWnSX - [from hermes-estimator, not the captain]  refused-case: make the total bigger 
+1796478654	2	check	inbox:1796478654-7BgFgz	check: captain inbox note 1796478654-7BgFgz - [from hermes-estimator, not the captain]  deaf-case: bigger total 
+1796478656	6	check	inbox:1796478655-XpQRJ9	check: captain inbox note 1796478655-XpQRJ9 - [from unknown source, not the captain]  deaf-2: seed
+1796478658	7	check	inbox:1796478658-X5vKld	check: captain inbox note 1796478658-X5vKld - [from unknown source, not the captain]  crew-shell words 

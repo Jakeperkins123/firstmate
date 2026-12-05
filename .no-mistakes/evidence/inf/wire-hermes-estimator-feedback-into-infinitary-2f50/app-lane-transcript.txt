@@ -1,0 +1,37 @@
+## multi-line body from stdin
+{"outcome": "infinitary", "lane": "infinitary", "reason": "", "answer": "id ev-bfcd0cbf19c2 recorded yes listening 1", "wake": ""}
+rc=0
+## body starting with '-' (stdin)
+{"outcome": "infinitary", "lane": "infinitary", "reason": "", "answer": "id ev-f8aca445ce7b recorded yes listening 1", "wake": ""}
+rc=0
+## body starting with '--' as argument
+id ev-f5913789a844 recorded yes listening 1
+rc=0
+## receipts
+receipts[4]:
+  - seq: 1
+    event: ev-331675d9a199
+    state: recorded
+    at: "2026-12-05T13:50:18.258Z"
+    request_id: lab-norule-1
+    source: hermes-estimator
+  - seq: 2
+    event: ev-bfcd0cbf19c2
+    state: recorded
+    at: "2026-12-05T13:50:31.817Z"
+    request_id: lab-multi-1
+    source: hermes-estimator
+  - seq: 3
+    event: ev-f8aca445ce7b
+    state: recorded
+    at: "2026-12-05T13:50:32.115Z"
+    request_id: lab-dash-1
+    source: hermes-estimator
+  - seq: 4
+    event: ev-f5913789a844
+    state: recorded
+    at: "2026-12-05T13:50:32.406Z"
+    request_id: lab-dash-2
+cursor: 4
+more: false
+help[1]: Run `infinitary-axi receipts --after <cursor>` to read on from here

@@ -1,0 +1,42 @@
+# lab app CLOSED
+## first send
+{"outcome": "local", "lane": "local", "reason": "error: Infinitary is not open, so infinitary-axi cannot reach it", "answer": "", "wake": "announced"}
+rc=0
+## retry same id while closed
+{"outcome": "local", "lane": "local", "reason": "error: Infinitary is not open, so infinitary-axi cannot reach it", "answer": "", "wake": "announced"}
+rc=0
+## home notes carrying lab-closed-1: 1
+id=1796478668-ZJlAl9
+at=2026-12-05T13:51:08Z
+source=text
+announce_marker=1
+request_id=lab-closed-1
+--
+[from hermes-estimator, not the captain]
+
+closed-case from the PM
+"bigger total"
+## closed AND home inbox unwritable
+{"outcome": "failed", "lane": "", "reason": "app: error: Infinitary is not open, so infinitary-axi cannot reach it; local: mkdir: cannot create directory \u2018/tmp/fm-lab.inf.6o8qBD/notadir\u2019: Not a directory", "answer": "", "wake": ""}
+rc=1
+error: the note landed nowhere
+app: error: Infinitary is not open, so infinitary-axi cannot reach it
+local: mkdir: cannot create directory ‘/tmp/fm-lab.inf.6o8qBD/notadir’: Not a directory
+rc=1
+## command absent from PATH
+## no app command available (FM_INFINITARY_AXI names a missing file)
+{"outcome": "local", "lane": "local", "reason": "no infinitary-axi command on PATH", "answer": "", "wake": "announced"}
+rc=0
+1796478795	1	check	inbox:1796478795-5a0HgO	check: captain inbox note 1796478795-5a0HgO - [from unknown source, not the captain]  no command words 
+# lab app REOPENED
+rules[1]{id,name,state,when}:
+  cb07bde7,Infinitary Inbox events,enabled,When an event arrives in Infinitary Inbox
+count: 1 of 1
+help[1]: infinitary-axi automation show <id>
+## retry of the id saved while closed
+{"outcome": "infinitary", "lane": "infinitary", "reason": "", "answer": "id ev-57ca41d5d5a0 recorded yes listening 1", "wake": ""}
+rc=0
+## and once more
+{"outcome": "duplicate", "lane": "infinitary", "reason": "", "answer": "id ev-57ca41d5d5a0 recorded no listening 1", "wake": ""}
+rc=0
+app events with lab-closed-1: 1
